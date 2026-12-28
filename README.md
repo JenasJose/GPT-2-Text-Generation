@@ -1,93 +1,143 @@
-# GPT-2 Text Generation
+# GPT-2 Text Generation using Fine-Tuning
 
-## Internship Task 01 – Text Generation with GPT-2
+## Project Overview
 
-### Project Overview
+This project demonstrates text generation using OpenAI's GPT-2 language model. The pre-trained GPT-2 model is fine-tuned on the TinyStories dataset to generate short, creative, story-like text from user-provided prompts.
 
-This project focuses on training and fine-tuning a pre-trained GPT-2 (Generative Pre-trained Transformer 2) model on a custom text dataset to generate coherent and contextually relevant text based on user-provided prompts.
+The project was implemented using Python, PyTorch, Hugging Face Transformers, and Google Colab.
 
-GPT-2 is a transformer-based language model developed by OpenAI that can understand patterns in text and generate human-like responses.
+## Objectives
 
-### Objectives
+- Understand transformer-based language models.
+- Fine-tune a pre-trained GPT-2 model on a custom dataset.
+- Generate stories from text prompts.
+- Evaluate model performance using validation loss and perplexity.
 
-- Understand the GPT-2 Transformer architecture.
-- Prepare and preprocess a custom text dataset.
-- Fine-tune a pre-trained GPT-2 model.
-- Generate text using custom prompts.
-- Evaluate the quality and relevance of generated text.
-
-### Technologies Used
+## Technologies Used
 
 - Python
 - PyTorch
 - Hugging Face Transformers
 - Hugging Face Datasets
-- Jupyter Notebook
-- GPT-2
+- Google Colab
+- Tesla T4 GPU
 
-### Project Workflow
+## Dataset
 
-1. Load the pre-trained GPT-2 model and tokenizer.
-2. Collect and prepare a custom text dataset.
-3. Preprocess and tokenize the text.
-4. Fine-tune GPT-2 using the prepared dataset.
-5. Provide input prompts to the trained model.
-6. Generate and evaluate the output text.
+**Dataset:** [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories)
 
-### Project Structure
+- Training samples: 5,000
+- Validation samples: 500
+- Maximum token length: 256
+
+TinyStories contains short stories written using simple vocabulary and language.
+
+## Model Details
+
+- Base model: GPT-2
+- Model architecture: GPT-2 (124M parameters)
+- Model type: Causal Language Model
+- Tokenizer: GPT-2 Tokenizer
+- Fine-tuning approach: Supervised language-model fine-tuning
+
+## Training Configuration
+
+| Parameter | Value |
+|---|---|
+| Epochs | 1 |
+| Training batch size | 2 |
+| Evaluation batch size | 2 |
+| Gradient accumulation steps | 4 |
+| Learning rate | 5e-5 |
+| Weight decay | 0.01 |
+| Maximum sequence length | 256 |
+| GPU | NVIDIA Tesla T4 |
+| Mixed precision | FP16 |
+
+## Evaluation Results
+
+| Metric | Result |
+|---|---:|
+| Training Loss | 2.0140 |
+| Validation Loss | 1.6832 |
+| Perplexity | 5.3826 |
+| Training Runtime | 236.51 seconds |
+
+## Sample Text Generation
+
+**Input Prompt:**
+
+Once upon a time, there was a little boy
+
+**Generated Output:**
+
+Once upon a time, there was a little boy called Timmy. He liked to play outside and have lots of fun with his toys! One day, he saw that the sun had set...
+
+The fine-tuned model generates simple story-like text based on the given prompt.
+
+More examples are available in the `outputs/` folder.
+
+## Project Structure
 
 ```text
 GPT-2-Text-Generation/
-├── dataset/
+│
 ├── notebooks/
+│   └── GPT2_Text_Generation_Internship_Task_01.ipynb
+│
+├── dataset/
+│   └── README.md
+│
 ├── outputs/
+│   ├── README.md
+│   └── sample_generations.txt
+│
 ├── src/
+│   └── README.md
+│
 ├── requirements.txt
 └── README.md
 ```
 
-### Installation
+## How to Run
 
-Clone the repository:
-
-```bash
-git clone https://github.com/YOUR-USERNAME/GPT-2-Text-Generation.git
-```
-
-Navigate to the project directory:
+1. Clone this repository:
 
 ```bash
-cd GPT-2-Text-Generation
+git clone https://github.com/JenasJose/GPT-2-Text-Generation.git
 ```
 
-Install dependencies:
+2. Open the Google Colab notebook inside the `notebooks/` folder.
+
+3. Install the required dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Execution
+4. Run the notebook cells sequentially to load the dataset, fine-tune GPT-2, evaluate the model, and generate stories.
 
-Run the training and text generation scripts after configuring the dataset and model parameters.
+A GPU runtime is recommended for faster training.
 
-```bash
-python src/train.py
-python src/generate.py
-```
+## Limitations
 
-### Results
+- The model was fine-tuned for only one epoch.
+- Training used a subset of the TinyStories dataset.
+- Generated stories may contain repetition, inconsistent characters, or incomplete sentences.
+- Output quality depends on the input prompt and generation settings.
 
-Sample generated text, observations, and model performance will be documented here after implementation.
+## Future Improvements
 
-### Learning Outcomes
+- Fine-tune using a larger dataset.
+- Experiment with additional training epochs.
+- Improve story coherence and character consistency.
+- Experiment with generation parameters.
+- Build a simple web interface for interactive story generation.
 
-- Practical understanding of Transformer models.
-- Experience with NLP data preprocessing.
-- Knowledge of transfer learning and fine-tuning.
-- Hands-on experience with text generation using GPT-2.
+## Author
+Jenas Jose
 
-### Author
+GitHub: JenasJose
+**Jenas Jose**
 
-**YOUR NAME**
-
-Internship Task 01 – Text Generation with GPT-2
+GitHub: [JenasJose](https://github.com/JenasJose)
