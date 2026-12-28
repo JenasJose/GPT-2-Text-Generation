@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="project-banner.png" width="100%" alt="GPT-2 Text Generation Project Banner">
+</p>
+
 # GPT-2 Text Generation using Fine-Tuning
 
 ## Project Overview
