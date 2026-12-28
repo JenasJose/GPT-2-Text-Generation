@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.cache/
+gpt2-story-model/
+final_gpt2_story_model/
